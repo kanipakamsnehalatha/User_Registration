@@ -1,0 +1,21 @@
+{% extends 'dummy.html' %}
+
+{% block title %}
+<title>Display Details</title>
+{% endblock %}
+
+{% block body_block %}
+<center>
+    <h1>Displaying details of logged-in user</h1>
+
+    <h1>Name of the user: {{ UO.username }}</h1>
+    <h1>Email of the user: {{ UO.email }}</h1>
+    <h1>Address of the user: {{ PO.address }}</h1>
+
+    {% if PO.profile_pic %}
+        <img src="{{ PO.profile_pic.url }}" width="150">
+    {% else %}
+        <p>No profile picture uploaded</p>
+    {% endif %}
+</center>
+{% endblock %}
